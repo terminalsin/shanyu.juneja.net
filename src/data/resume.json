@@ -1,54 +1,79 @@
 {
-    "experience": [
-        {
-            "id": 0,
-            "title": "Founding Security Engineer",
-            "company": "Stealth",
-            "period": "2025 - present",
+    "experience": [{
+            "id": 8,
+            "title": "Member of Technical Staff",
+            "company": "depthfirst",
+            "period": "2026 - present",
             "dotColor": "bg-green-600",
+            "logo": "/images/depthfirst-logo.png",
+            "description": "Enterprise cybersecurity. Contributor to the Athena coalition securing open-source software against AI-driven attacks."
+        },
+        {
+            "id": 7,
+            "title": "Founding Security Engineer",
+            "company": "Strix",
+            "period": "2026",
+            "dotColor": "bg-green-600",
+            "logo": "/images/strix-logo.png",
+            "description": "Founding security engineer building AI-driven security tooling from the ground up."
+        },
+        {
+            "id": 6,
+            "title": "Founding Security Engineer",
+            "company": "Casco",
+            "period": "2025",
+            "dotColor": "bg-purple-600",
             "logo": "/images/logo/casco.png",
-            "description": "Working on the security of the company's products and services. Specialized in vulnerability assessment and responsible disclosure."
+            "description": "Founding security engineer; established the company's security posture and internal tooling."
         },
         {
             "id": 1,
-            "title": "Senior Software Engineer",
+            "title": "Senior Cloud Engineer",
             "company": "Namecheap",
             "period": "2024 - 2025",
             "dotColor": "bg-orange-600",
             "logo": "/images/logo/namecheap.png",
-            "description": "Worked on enterprise kubernetes deployments, CI/CD pipelines, and internal tools, maintaining and improving the infrastructure and tools used by over 1,000,000 customers."
+            "description": "Built and maintained enterprise Kubernetes infrastructure and CI/CD pipelines serving over 1,000,000 customers, and prototyped revenue-generating internal tooling."
         },
         {
             "id": 2,
-            "title": "Security Researcher",
-            "company": "Independent Research",
-            "period": "2023 - Present",
+            "title": "Member of Technical Staff",
+            "company": "Phala Network",
+            "period": "2022 - 2025",
+            "dotColor": "bg-purple-600",
+            "logo": "/images/phala-logo.png",
+            "description": "Part-time blockchain and Rust systems development across a privacy-preserving confidential-compute network."
+        },
+        {
+            "id": 3,
+            "title": "Defense Contractor",
+            "company": "Zenrho Security",
+            "period": "2018 - 2024",
             "dotColor": "bg-red-600",
             "logo": "/images/security-icon.svg",
-            "description": "Discovered CVSS 9.4 RCE vulnerability in Aioz Network affecting 50,000+ users. Conducted security research on various blockchain projects including Phala Network. Specialized in vulnerability assessment and responsible disclosure."
+            "description": "Reverse engineering and offensive security research; delivered security tooling to government and enterprise clients including the Singapore DOD and Samsung."
         },
         {
             "id": 4,
-            "title": "Java Obfuscation Researcher",
-            "company": "Skidfuscator Project",
-            "period": "2022 - Present",
-            "dotColor": "bg-orange-600",
-            "logo": "/images/tech-startup-logo.svg",
-            "description": "Developed and maintained Skidfuscator, an advanced Java obfuscation tool. Researched SSA form exploitation and inter-procedural obfuscation methodologies. Created innovative compiler optimization techniques."
+            "title": "Security Researcher",
+            "company": "Independent",
+            "period": "2023 - present",
+            "dotColor": "bg-red-600",
+            "logo": "/images/security-icon.svg",
+            "description": "Discovered a 9.8 CVSS RCE in Aioz Network, a $150M+ chain. Responsible disclosure across blockchain projects including Phala Network."
         },
         {
             "id": 5,
-            "title": "Platform Developer",
-            "company": "Artemis",
-            "period": "2023 - Present",
-            "dotColor": "bg-purple-600",
+            "title": "Author & Maintainer",
+            "company": "Skidfuscator",
+            "period": "2021 - present",
+            "dotColor": "bg-orange-600",
             "logo": "/images/tech-startup-logo.svg",
-            "description": "Developed and maintained the Artemis platform. Worked on backend systems, API development, and platform infrastructure to support various security research initiatives."
+            "description": "Author of the world's 3rd-most-used Java application-security tool (10,000+ users, including the Singapore DOJ). CCSC-NE research finalist; research on SSA-form and inter-procedural obfuscation."
         }
     ],
     "skills": {
-        "Programming Languages": [
-            {
+        "Programming Languages": [{
                 "name": "Java",
                 "color": "bg-orange-500"
             },
@@ -71,10 +96,13 @@
             {
                 "name": "Kotlin",
                 "color": "bg-purple-500"
+            },
+            {
+                "name": "Rust",
+                "color": "bg-orange-800"
             }
         ],
-        "Security & Research": [
-            {
+        "Security & Research": [{
                 "name": "Vulnerability Research",
                 "color": "bg-red-500"
             },
@@ -99,8 +127,7 @@
                 "color": "bg-purple-600"
             }
         ],
-        "Tools & Technologies": [
-            {
+        "Tools & Technologies": [{
                 "name": "Kubernetes",
                 "color": "bg-blue-600"
             },
@@ -125,8 +152,7 @@
                 "color": "bg-orange-600"
             }
         ],
-        "Methodologies": [
-            {
+        "Methodologies": [{
                 "name": "Obfuscation Techniques",
                 "color": "bg-indigo-500"
             },
@@ -148,13 +174,11 @@
             }
         ]
     },
-    "education": [
-        {
-            "degree": "B.S. in Computer Science",
-            "school": "University of Massachusetts Amherst",
-            "period": "2022 - 2025",
-            "logo": "/images/umass-logo.svg",
-            "description": "Conducted research on Java obfuscation techniques and compiler optimizations. Published papers on SSA form exploitation and inter-procedural obfuscation methodologies. Presented findings at CCSC-NE conference as a finalist."
-        }
-    ]
+    "education": [{
+        "degree": "B.S. in Computer Science",
+        "school": "University of Massachusetts Amherst",
+        "period": "2022 - 2025",
+        "logo": "/images/umass-logo.svg",
+        "description": "Research on Java obfuscation and compiler optimization, presented at CCSC-NE as a finalist. Cybersecurity club CTF player and AXP social chair."
+    }]
 }

@@ -14,52 +14,49 @@ const sortedPosts = blogPosts.sort((a, b) =>
 <BaseLayout title="Thoughts - Shanyu Thibaut" description="My thoughts on programming, security, and technology">
   <div class="max-w-none">
     <div class="mb-12">
-      <h1 class="text-3xl font-bold mb-6 text-gray-900">Thoughts</h1>
-      <p class="text-gray-600 leading-relaxed">Welcome to my blog where I share my thoughts on programming, security research, obfuscation techniques, and various technical topics that interest me.</p>
+      <p class="eyebrow mb-3">Field notes · compilers, obfuscation & RE</p>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl mb-4 text-ink tracking-tight">Field Notes</h1>
+      <p class="text-ink-soft leading-relaxed max-w-[36rem]">Recovered write-ups on the things the subject breaks and builds — obfuscation, decompilers, and the occasional AI experiment that gets out of hand.</p>
     </div>
 
     {sortedPosts.length === 0 ? (
-      <div class="text-center text-gray-500 italic my-12">
-        <p>No posts yet. Check back soon for thoughts on compilers, obfuscation, and security research!</p>
+      <div class="text-center text-ink-faint italic my-12">
+        <p>No posts yet. Check back soon.</p>
       </div>
     ) : (
-      <div class="space-y-8">
+      <ul class="list-none m-0 p-0 divide-y-2 divide-ink">
         {sortedPosts.map((post) => (
-          <article class="border-b border-gray-200 pb-8 last:border-b-0 last:pb-0">
-            <div class="text-sm text-gray-500 mb-2">
-              {new Date(post.data.pubDate).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}
-            </div>
-            
-            <h2 class="text-2xl font-semibold mb-3">
-              <a href={`/thoughts/${post.slug}`} class="text-gray-900 hover:text-blue-600 transition-colors no-underline">
-                {post.data.title}
-              </a>
-            </h2>
-            
-            <p class="text-gray-700 leading-relaxed mb-4">
-              {post.data.description}
-            </p>
-            
-            {post.data.tags && (
-              <div class="flex flex-wrap gap-2 mb-4">
-                {post.data.tags.map((tag) => (
-                  <span class="px-3 py-1 text-xs font-medium text-gray-600 bg-gray-100 rounded-full">
-                    {tag}
-                  </span>
-                ))}
+          <li class="py-8 first:pt-0">
+            <a href={`/thoughts/${post.slug}`} class="group block no-underline">
+              <div class="eyebrow mb-2">
+                {new Date(post.data.pubDate).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}
               </div>
-            )}
-            
-            <a href={`/thoughts/${post.slug}`} class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
-              Read more →
+
+              <h2 class="font-display text-2xl font-bold mb-3 text-ink group-hover:text-magenta transition-colors">
+                {post.data.title}
+              </h2>
+
+              <p class="text-ink-soft leading-relaxed mb-4">
+                {post.data.description}
+              </p>
+
+              {post.data.tags && (
+                <div class="flex flex-wrap gap-2">
+                  {post.data.tags.map((tag) => (
+                    <span class="px-2 py-0.5 text-xs font-mono text-ink border border-line">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </a>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     )}
   </div>
 </BaseLayout> 

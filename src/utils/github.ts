@@ -31,7 +31,7 @@ const repositories = [
     {
         owner: 'skidfuscatordev',
         repo: 'skidfuscator-java-obfuscator',
-        title: 'Skidfuscator Java Obfuscator',
+        title: 'Skidfuscator',
         hackathonWin: true,
         hackathonName: 'CCSC-NE 2024',
         celebrationImage: '/images/ccsc-ne-celebration-placeholder.svg',
@@ -44,9 +44,9 @@ const repositories = [
         title: 'PostureCheck',
         hackathonWin: true,
         hackathonName: '#1st DraperU YC Hackathon 2025',
-        celebrationImage: '/ghast.dev.2/images/crown-svgrepo-com.svg',
+        celebrationImage: '/images/crown-svgrepo-com.svg',
         winType: 'first' as const,
-        tech: ['Java', 'SSA', 'Obfuscation', 'Compiler']
+        tech: ['TypeScript', 'CV', 'Health']
     },
     {
         owner: 'terminalsin',
@@ -60,23 +60,63 @@ const repositories = [
     },
     {
         owner: 'terminalsin',
-        repo: 'no-cluely',
-        title: 'NoCluely',
-        hackathonWin: true,
-        hackathonName: '#Meme',
+        repo: 'javaswan-java-decompiler',
+        title: 'javaswan',
+        hackathonWin: false,
+        hackathonName: null,
         celebrationImage: null,
-        winType: 'finalist' as const,
-        tech: ['Rust', 'Python', 'Swift', 'LLM Detection']
+        winType: null,
+        tech: ['Java', 'AI Agents', 'Decompiler', 'LLM']
+    },
+    {
+        owner: 'terminalsin',
+        repo: 'no-cluely',
+        title: 'no-cluely',
+        hackathonWin: false,
+        hackathonName: null,
+        celebrationImage: null,
+        winType: null,
+        tech: ['Rust', 'Swift', 'Detection']
+    },
+    {
+        owner: 'terminalsin',
+        repo: 'mapleseek-decompiler',
+        title: 'MapleSeek',
+        hackathonWin: false,
+        hackathonName: null,
+        celebrationImage: null,
+        winType: null,
+        tech: ['Python', 'Decompiler', 'LLM']
     },
     {
         owner: 'terminalsin',
         repo: 'piidact-chrome-extension',
         title: 'PiiDact',
         hackathonWin: false,
-        hackathonName: '#Meme',
+        hackathonName: null,
         celebrationImage: null,
-        winType: 'finalist' as const,
-        tech: ['JavaScript', 'Chrome', 'Privacy', 'LLM Detection']
+        winType: null,
+        tech: ['JavaScript', 'Chrome', 'Privacy', 'LLM']
+    },
+    {
+        owner: 'terminalsin',
+        repo: 'dystopian-ai-resume-analyser',
+        title: 'Dystopian Resume Analyser',
+        hackathonWin: false,
+        hackathonName: null,
+        celebrationImage: null,
+        winType: null,
+        tech: ['JavaScript', 'LLM']
+    },
+    {
+        owner: 'terminalsin',
+        repo: 'CodeAnalyser',
+        title: 'CodeAnalyser',
+        hackathonWin: false,
+        hackathonName: null,
+        celebrationImage: null,
+        winType: null,
+        tech: ['Java', 'Spring Boot', 'Eureka', 'OpenAI']
     }
 ];
 

@@ -20,6 +20,17 @@ const { title, description = "Shanyu Thibaut - Developer" } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Space+Mono:wght@400;700&family=Spline+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <title>{title}</title>
     <style>
       @keyframes glitch {
@@ -252,19 +263,18 @@ const { title, description = "Shanyu Thibaut - Developer" } = Astro.props;
         animation: chromatic-cyan 0.6s ease-in-out !important;
       }
 
-      /* Highlighter effect for navbar links */
+      /* Highlighter effect for navbar links — stamp-red marker */
       nav a {
         position: relative;
-        padding: 0.2rem 0.6rem;
-        border-radius: 15% 5% / 12% 40%;
+        padding: 0.2rem 0.55rem;
         background-image: linear-gradient(
           to right,
           transparent 50%,
-          rgba(59, 130, 246, 0.4) 50%
+          rgba(180, 35, 24, 0.28) 50%
         );
         background-position: 100%;
         background-size: 200%;
-        transition: background-position 0.3s ease;
+        transition: background-position 0.3s ease, color 0.2s ease;
       }
 
       nav a:hover {
@@ -277,44 +287,40 @@ const { title, description = "Shanyu Thibaut - Developer" } = Astro.props;
     </style>
   </head>
   <body
-    class="bg-white text-gray-800 font-sans min-h-screen flex flex-col max-w-[34rem] md:max-w-[51rem] lg:max-w-[68rem] mx-auto px-5 py-7 md:px-10 md:py-10"
+    class="bg-paper text-ink min-h-screen flex flex-col max-w-[40rem] md:max-w-[46rem] lg:max-w-[52rem] mx-auto px-5 py-7 md:px-8 md:py-9"
   >
-    <header class="border-b border-gray-200 pb-7 mb-8 text-center">
-      <div class="flex flex-col items-center gap-5">
-        <img
-          src="/images/stj.svg"
-          alt="Shanyu Thibaut"
-          class="stj-logo w-40 h-40 m-[-32px]"
-          id="stjLogo"
-        />
+    <header class="mb-6 mt-2">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <a href="/" class="flex items-center gap-3 no-underline group">
+          <img
+            src="/images/stj.svg"
+            alt="Shanyu Thibaut Juneja"
+            class="stj-logo w-14 h-14"
+            id="stjLogo"
+          />
+          <span
+            class="font-display font-bold text-lg text-ink misregister tracking-tight uppercase"
+            >Shanyu T. Juneja</span
+          >
+        </a>
         <nav>
-          <ul class="flex list-none gap-7 m-0 p-0">
+          <ul class="flex list-none gap-3 sm:gap-5 m-0 p-0 font-mono text-sm">
             <li>
-              <a
-                href="/"
-                class="text-gray-800 hover:text-blue-600 font-medium transition-colors no-underline"
-                >Main</a
+              <a href="/" class="text-ink font-medium no-underline">file</a>
+            </li>
+            <li>
+              <a href="/projects" class="text-ink font-medium no-underline"
+                >exhibits</a
               >
             </li>
             <li>
-              <a
-                href="/resume"
-                class="text-gray-800 hover:text-blue-600 font-medium transition-colors no-underline"
-                >Resume</a
+              <a href="/thoughts" class="text-ink font-medium no-underline"
+                >field notes</a
               >
             </li>
             <li>
-              <a
-                href="/projects"
-                class="text-gray-800 hover:text-blue-600 font-medium transition-colors no-underline"
-                >Projects</a
-              >
-            </li>
-            <li>
-              <a
-                href="/thoughts"
-                class="text-gray-800 hover:text-blue-600 font-medium transition-colors no-underline"
-                >Thoughts</a
+              <a href="/resume" class="text-ink font-medium no-underline"
+                >record</a
               >
             </li>
           </ul>
@@ -326,10 +332,24 @@ const { title, description = "Shanyu Thibaut - Developer" } = Astro.props;
       <slot />
     </main>
 
-    <footer
-      class="mt-10 pt-7 border-t border-gray-200 text-gray-600 text-sm text-center"
-    >
-      <p>&copy; 2025 Shanyu Thibaut Juneja</p>
+    <footer class="mt-16">
+      <div class="dot-band rotate-180 mb-[3px]"></div>
+      <div
+        class="border-t-2 border-ink pt-5 flex items-center justify-between gap-4 flex-wrap"
+      >
+        <p class="eyebrow m-0">End of file · Filed San Francisco · 2026</p>
+        <div class="flex items-center gap-4 font-mono text-sm">
+          <a href="https://github.com/terminalsin" class="ink-link" rel="me"
+            >github</a
+          >
+          <a
+            href="https://www.linkedin.com/in/shanyujuneja"
+            class="ink-link"
+            rel="me">linkedin</a
+          >
+          <a href="mailto:ghast.dev@gmail.com" class="ink-link">email</a>
+        </div>
+      </div>
     </footer>
 
     <script>

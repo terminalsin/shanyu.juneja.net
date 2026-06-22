@@ -1,1 +1,233 @@
 @import "tailwindcss";
+
+/* ============================================================
+   DECLASSIFIED — a personnel dossier styled as a case file.
+   Manila photocopy stock · typewriter ink · stamp red.
+   Halftone dot grain stands in for a degraded scan.
+   ============================================================ */
+
+@theme {
+  --color-paper: #f0ebdd;
+  --color-paper-dim: #e6decb;
+  --color-ink: #1a1714;
+  --color-ink-soft: #4a453e;
+  --color-ink-faint: #938b7e;
+  /* "magenta" token kept for template compatibility — repointed to
+     stamp red so existing text-magenta/bg-magenta read as ink stamps */
+  --color-magenta: #b42318;
+  --color-stamp: #b42318;
+  --color-cyan: #2b6f8a;
+  --color-line: #cfc7b4;
+
+  --font-display: "Bricolage Grotesque", "Spline Sans", sans-serif;
+  --font-sans: "Spline Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --paper: #f0ebdd;
+  --paper-dim: #e6decb;
+  --ink: #1a1714;
+  --ink-soft: #4a453e;
+  --ink-faint: #938b7e;
+  --stamp: #b42318;
+  --line: #cfc7b4;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Degraded-scan dot grain over the whole sheet */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--ink) 0.9px, transparent 1px);
+  background-size: 7px 7px;
+  opacity: 0.05;
+}
+
+/* ---- Case-file chrome ------------------------------------ */
+
+/* Classification banner — centred caps, top & bottom of sheet */
+.classbar {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Mono eyebrow / form kicker */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Form field label */
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.field-value {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.hrule {
+  height: 1px;
+  border: 0;
+  background: var(--line);
+}
+
+/* Halftone dot divider, fading out — photocopy edge */
+.dot-band {
+  height: 9px;
+  background-image: radial-gradient(var(--ink) 1.3px, transparent 1.5px);
+  background-size: 9px 9px;
+  background-position: center;
+  -webkit-mask-image: linear-gradient(to right, #000, #000 60%, transparent);
+  mask-image: linear-gradient(to right, #000, #000 60%, transparent);
+  opacity: 0.45;
+}
+
+/* Section marker — a stamped case-section bullet */
+.regmark {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 9999px;
+  border: 1.5px solid var(--ink);
+  position: relative;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 1.5px 100% no-repeat;
+}
+
+/* Rubber stamp — rotated double-ruled box, inked red, multiply-blended */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--stamp);
+  border: 3px double var(--stamp);
+  padding: 0.3rem 0.7rem;
+  border-radius: 3px;
+  transform: rotate(-7deg);
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+  line-height: 1.1;
+}
+
+.stamp-sm {
+  font-size: 0.66rem;
+  padding: 0.18rem 0.5rem;
+  border-width: 2px;
+}
+
+/* Redaction bar — censored text, revealed on hover/focus */
+.redact {
+  background: var(--ink);
+  color: var(--ink);
+  border-radius: 1px;
+  padding: 0 0.18em;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.redact:hover,
+.redact:focus-visible {
+  color: var(--paper);
+  outline: none;
+}
+
+/* Typewriter overstrike — a name printed slightly off-register in red */
+.misregister {
+  position: relative;
+  color: var(--ink);
+  text-shadow: 0.028em 0.02em 0 var(--stamp);
+}
+.misregister-strong {
+  color: var(--ink);
+  text-shadow: 0.04em 0.03em 0 var(--stamp);
+}
+
+/* Halftone "plate" — a dot-filled panel (subject photo backing, etc.) */
+.halftone-plate {
+  background-color: var(--paper-dim);
+  background-image: radial-gradient(var(--ink) 1.6px, transparent 1.8px);
+  background-size: 8px 8px;
+}
+
+/* Crosshair corner marks for a framed subject photo */
+.cornered {
+  position: relative;
+}
+.cornered::before,
+.cornered::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+}
+.cornered::before {
+  top: -2px;
+  left: -2px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.cornered::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* ---- Links ----------------------------------------------- */
+.ink-link {
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--stamp), var(--stamp));
+  background-size: 100% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.2s ease, color 0.2s ease;
+}
+.ink-link:hover {
+  color: var(--stamp);
+  background-size: 100% 100%;
+  background-image: linear-gradient(rgba(180, 35, 24, 0.12), rgba(180, 35, 24, 0.12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

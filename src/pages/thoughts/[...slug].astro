@@ -16,11 +16,11 @@ const { Content } = await post.render();
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto">
     <article>
-      <header class="mb-12 pb-8 border-b border-gray-200">
-        <div class="text-sm text-gray-500 mb-4 font-medium">
-          Published on {
+      <header class="mb-12 pb-8 border-b-2 border-ink">
+        <div class="eyebrow mb-4">
+          {
             new Date(post.data.pubDate).toLocaleDateString("en-US", {
               year: "numeric",
               month: "long",
@@ -29,17 +29,17 @@ const { Content } = await post.render();
           }
         </div>
         <h1
-          class="text-4xl sm:text-5xl font-bold text-gray-900 mb-6 leading-tight"
+          class="font-display text-4xl sm:text-5xl font-extrabold text-ink mb-6 leading-tight tracking-tight"
         >
           {post.data.title}
         </h1>
-        <p class="text-xl text-gray-600 leading-relaxed">
+        <p class="text-xl text-ink-soft leading-relaxed">
           {post.data.description}
         </p>
-        <div class="flex gap-2 mt-6">
+        <div class="flex flex-wrap gap-2 mt-6">
           {
             post.data.tags?.map((tag) => (
-              <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full">
+              <span class="px-2 py-0.5 border border-ink text-ink text-xs font-mono">
                 {tag}
               </span>
             ))
@@ -52,10 +52,10 @@ const { Content } = await post.render();
       </div>
     </article>
 
-    <div class="mt-16 pt-8 border-t border-gray-200">
+    <div class="mt-16 pt-8 border-t-2 border-ink">
       <a
         href="/thoughts"
-        class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium transition-colors"
+        class="inline-flex items-center gap-2 font-mono text-sm ink-link"
       >
         <svg
           class="w-4 h-4"
@@ -85,17 +85,19 @@ const { Content } = await post.render();
   /* Headings - Large and Bold */
   .prose-content :global(h1) {
     font-size: 2.25rem;
+    font-family: "Bricolage Grotesque", sans-serif;
     font-weight: 800;
     color: #111827;
     margin-top: 3rem;
     margin-bottom: 1.5rem;
     line-height: 1.2;
-    border-bottom: 3px solid #3b82f6;
+    border-bottom: 3px solid #e5007d;
     padding-bottom: 0.5rem;
   }
 
   .prose-content :global(h2) {
     font-size: 1.875rem;
+    font-family: "Bricolage Grotesque", sans-serif;
     font-weight: 700;
     color: #111827;
     margin-top: 3rem;
@@ -113,12 +115,13 @@ const { Content } = await post.render();
     left: 0;
     width: 4rem;
     height: 3px;
-    background: linear-gradient(to right, #3b82f6, #60a5fa);
+    background: linear-gradient(to right, #e5007d, #00aeef);
     border-radius: 2px;
   }
 
   .prose-content :global(h3) {
     font-size: 1.5rem;
+    font-family: "Bricolage Grotesque", sans-serif;
     font-weight: 600;
     color: #111827;
     margin-top: 2.5rem;
@@ -152,7 +155,7 @@ const { Content } = await post.render();
     content: "•";
     position: absolute;
     left: -1rem;
-    color: #3b82f6;
+    color: #e5007d;
     font-weight: bold;
     font-size: 1.25em;
   }
@@ -190,24 +193,24 @@ const { Content } = await post.render();
 
   /* Links */
   .prose-content :global(a) {
-    color: #2563eb;
+    color: #c4006a;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s ease;
   }
 
   .prose-content :global(a):hover {
-    color: #1d4ed8;
+    color: #e5007d;
     text-decoration: underline;
   }
 
   /* Blockquotes */
   .prose-content :global(blockquote) {
-    border-left: 4px solid #3b82f6;
-    background: linear-gradient(to right, #eff6ff, #f8fafc);
+    border-left: 4px solid #e5007d;
+    background: #ebe7dd;
     padding: 1.5rem;
     margin: 2rem 0;
-    border-radius: 0 8px 8px 0;
+    border-radius: 0;
     font-style: italic;
     color: #374151;
   }

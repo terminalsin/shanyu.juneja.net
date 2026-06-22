@@ -1,115 +1,159 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const fields = [
+  { k: "Name", v: "SHANYU THIBAUT JUNEJA" },
+  { k: "Aliases", v: "terminalsin · ghast" },
+  { k: "Field Office", v: "SAN FRANCISCO, CA" },
+  { k: "Occupation", v: "OBFUSCATION ENGINEER · depthfirst" },
+  { k: "Priors", v: "STATIC ANALYSIS · 2× FOUNDER · DEF. CONTRACTOR" },
+];
+
+const exhibits = [
+  { date: "2026", name: "skidfuscator", type: "repo", blurb: "#1 java obfuscator in the world", href: "https://github.com/skidfuscatordev/skidfuscator-java-obfuscator", crown: true },
+  { date: "2026", name: "javaswan", type: "repo", blurb: "self-rewriting java decompiler", href: "https://github.com/terminalsin/javaswan-java-decompiler", crown: true },
+  { date: "2025", name: "no-cluely", type: "repo", blurb: "detected & killed the cluely overlay", href: "https://github.com/terminalsin/no-cluely" },
+  { date: "2025", name: "mapleseek", type: "repo", blurb: "llm-driven java decompiler", href: "https://github.com/terminalsin/mapleseek-decompiler" },
+  { date: "2025", name: "posturecheck", type: "repo", blurb: "posture coach · 1st @ draperu yc", href: "https://github.com/terminalsin/posturecheck", crown: true },
+  { date: "2025", name: "canari-dub", type: "repo", blurb: "voice-preserving dub/tts · 1st @ agihouse", href: "https://github.com/terminalsin/tune-tts", crown: true },
+  { date: "2025", name: "piidact", type: "repo", blurb: "strips pii before it reaches an llm", href: "https://github.com/terminalsin/piidact-chrome-extension" },
+  { date: "2025", name: "dystopian-resume", type: "repo", blurb: "roasts your resume, dystopian-style", href: "https://github.com/terminalsin/dystopian-ai-resume-analyser" },
+  { date: "2025", name: "poka", type: "repo", blurb: "blames your bad poker on an llm", href: "https://github.com/terminalsin/poka-mono-repo" },
+  { date: "2024", name: "ssa-obfuscation", type: "paper", blurb: "exploiting ssa form · ccsc-ne finalist", href: "https://github.com/skidfuscatordev/skidfuscator-java-obfuscator", crown: true },
+  { date: "2024", name: "string-crypto", type: "paper", blurb: "jdk11+ string-encryption perf research", href: "https://github.com/skidfuscatordev/constant-dynamic-research" },
+  { date: "2024", name: "code-analyser", type: "repo", blurb: "spring + openai code-eval microservice", href: "https://github.com/terminalsin/CodeAnalyser" },
+  { date: "2024", name: "skidbench", type: "repo", blurb: "benchmarks for skidfuscator", href: "https://github.com/terminalsin/skidbench" },
+  { date: "2024", name: "leaf-githubauth", type: "repo", blurb: "github oauth device flow for clis", href: "https://github.com/terminalsin/leaf-githubauth" },
+  { date: "2024", name: "dnsleaf", type: "repo", blurb: "nudges resolvers to recache dns", href: "https://github.com/terminalsin/dnsleaf" },
+  { date: "2023", name: "aioz-rce", type: "vuln", blurb: "9.8 cvss rce in aioz network · $150m+", href: null, crown: true },
+  { date: "2023", name: "mobile-re", type: "vuln", blurb: "ssl-unpin + reverse snapchat/tinder/ig", href: null },
+  { date: "2023", name: "phala-bugs", type: "vuln", blurb: "vulnerabilities across phala & other chains", href: null },
+  { date: "2023", name: "interproc-obf", type: "paper", blurb: "inter-procedural java obfuscation method", href: null },
+  { date: "2023", name: "artemis", type: "repo", blurb: "minecraft anticheat, ~100k loc", href: "https://github.com/artemisac/artemis-minecraft-anticheat" },
+  { date: "2023", name: "uhmactually", type: "repo", blurb: "strict python validation on steroids", href: "https://github.com/terminalsin/uhmactually-py" },
+].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
 <BaseLayout
-  title="Shanyu Thibaut"
-  description="Hi, I'm a developer, and this is my site"
+  title="Shanyu Thibaut Juneja — Subject File"
+  description="Personnel dossier for Shanyu Thibaut Juneja: obfuscation engineer, reverse engineer, and occasional poker player, San Francisco."
 >
-  <div class="prose prose-gray max-w-none">
-    <h1 class="text-3xl font-bold mb-4 text-gray-900">About me</h1>
+  <!-- CASE FILE ---------------------------------------------- -->
+  <section class="mb-12">
+    <div class="relative border-2 border-ink">
+      <div class="grid sm:grid-cols-[10rem_1fr]">
+        <!-- Subject photo -->
+        <div
+          class="halftone-plate border-b-2 sm:border-b-0 sm:border-r-2 border-ink p-4 flex flex-col items-center justify-center gap-3"
+        >
+          <div class="cornered p-1.5 bg-paper border border-ink w-full">
+            <img
+              src="/images/subject.png"
+              alt="Subject — Shanyu Thibaut Juneja"
+              class="block w-full aspect-square object-cover grayscale contrast-125"
+            />
+          </div>
+          <span class="field-label text-center">Fig. 1 — Subject</span>
+        </div>
 
-    <p class="text-gray-700 leading-relaxed mb-6">
-      Hi, I'm Shanyu Thibaut, a security engineer specializing in compilers and
-      distributed systems.
-    </p>
+        <!-- Field table -->
+        <dl class="m-0 divide-y divide-line">
+          {
+            fields.map((f) => (
+              <div class="grid grid-cols-[7.5rem_1fr] gap-x-3 px-4 py-2.5">
+                <dt class="field-label self-center">{f.k}</dt>
+                <dd class="field-value m-0 self-center">{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
 
-    <h2 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Interests</h2>
-    <ul class="space-y-2 mb-8 ml-6 list-disc">
-      <li class="text-gray-700">
-        <strong class="text-gray-900">Compilers:</strong> disassembly, (de)optimization,
-        decompilers
-      </li>
-      <li class="text-gray-700">
-        <strong class="text-gray-900">Obfuscation:</strong> dynamic opaque predicates,
-        SSA and virtualization
-      </li>
-      <li class="text-gray-700">
-        <strong class="text-gray-900">Law:</strong> civil and ip law
-      </li>
-    </ul>
-
-    <h2 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">
-      Featured Projects
-    </h2>
-    <ul class="space-y-3 mb-8 ml-6 list-disc">
-      <li class="text-gray-700">
-        <a
-          href="https://github.com/skidfuscatordev/skidfuscator-java-obfuscator"
-          class="text-blue-600 hover:text-blue-800 font-semibold"
-          >Skidfuscator Java Obfuscator</a
-        >: Full Java obfuscator with inter-procedural obfuscation, leveraging
-        SSA form to create some of the most complex flow obfuscation found in
-        java
-      </li>
-      <li class="text-gray-700">
-        <a
-          href="https://github.com/artemisac/artemis-minecraft-anticheat"
-          class="text-blue-600 hover:text-blue-800 font-semibold"
-          >Artemis Anticheat</a
-        >: Java anticheating software toolset designed to emulate and replicate
-        Minecraft's physics engine on the server-side based on incomplete data
-        and heuristically bruteforced inferences. Currently the project spans
-        over 100,000 lines of code
-      </li>
-      <li class="text-gray-700">
-        <a
-          href="https://github.com/terminalsin/fairy-packet-starter"
-          class="text-blue-600 hover:text-blue-800 font-semibold"
-          >Various Packet/Protocol APIs</a
-        >: Designed various packet apis for various different projects
-      </li>
-    </ul>
-
-    <h2 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Research</h2>
-    <ul class="space-y-3 mb-8 ml-6 list-disc">
-      <li class="text-gray-700">
-        <a
-          href="https://github.com/skidfuscatordev/skidfuscator-java-obfuscator"
-          class="text-blue-600 hover:text-blue-800"
-          >Taking Java Obfuscation to the Next Level by Exploiting SSA Form</a
-        > (2024, CCSC-NE Finalist)
-      </li>
-      <li class="text-gray-700">
-        Analysis, evaluation and proposal of an inter-procedural Java
-        Obfuscation methodology (2023, publishing soon?)
-      </li>
-      <li class="text-gray-700">
-        <a
-          href="https://github.com/skidfuscatordev/constant-dynamic-research/"
-          class="text-blue-600 hover:text-blue-800"
-          >Java String Encryption Performance Enhancement with JDK11+</a
-        > (2024, IEEE plz plz plz accept)
-      </li>
-    </ul>
-
-    <h2 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">
-      Security Research
-    </h2>
-    <ul class="space-y-3 mb-8 ml-6 list-disc">
-      <li class="text-gray-700">
-        Responsible for the discovery of a CVSS 9.4 RCE in <a
-          href="https://aioz.network/"
-          class="text-blue-600 hover:text-blue-800">Aioz Network</a
-        >, impacting over 50,000 end users
-      </li>
-      <li class="text-gray-700">
-        Responsible for the discovery of various other bugs in Phala Network,
-        other blockchains, etc
-      </li>
-      <li class="text-gray-700">
-        Reversal of various Android applications, including the SSL unpinning
-        and source-code reversal of Snapchat, Tinder, Instagram, etc.
-      </li>
-    </ul>
-
-    <div class="mt-10">
-      <a
-        href="/projects"
-        class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium"
+      <span
+        class="stamp pointer-events-none absolute right-3 top-2 sm:right-5 sm:top-3"
+        aria-hidden="true">Declassified</span
       >
-        View all my projects →
-      </a>
     </div>
-  </div>
+
+    <p class="mt-8 text-base sm:text-lg leading-relaxed text-ink-soft">
+      I made the #1 Java obfuscator in the world. I pwned Aioz Network — worth
+      $150M+ — with a 9.8 CVSS RCE. I've sold obfuscation software and services
+      to the Singapore DOD and Samsung. Two-time startup founder, now working in
+      AI cybersecurity.
+    </p>
+  </section>
+
+  <!-- EXHIBITS ----------------------------------------------- -->
+  <section class="mb-10">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="regmark" aria-hidden="true"></span>
+      <h2 class="eyebrow m-0">Exhibits</h2>
+    </div>
+
+    <ul class="list-none m-0 p-0 font-mono text-[13px] leading-6">
+      {
+        exhibits.map((p) => {
+          const cols =
+            "group grid grid-cols-[2.6rem_8rem_1fr_1rem] sm:grid-cols-[2.6rem_10.5rem_3.25rem_1fr_1rem] gap-x-3 py-[2px] items-center";
+          const inner = (
+            <>
+              <span class="text-ink-faint tabular-nums">{p.date}</span>
+              <span class="text-ink group-hover:text-stamp transition-colors truncate min-w-0">
+                {p.name}
+              </span>
+              <span class="hidden sm:flex items-center text-ink-faint min-w-0">
+                {p.type === "repo" ? (
+                  <svg
+                    class="w-3.5 h-3.5"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-label="GitHub repository"
+                  >
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                  </svg>
+                ) : (
+                  <span>{p.type}</span>
+                )}
+              </span>
+              <span class="text-ink-faint group-hover:text-ink-soft transition-colors truncate min-w-0">
+                {p.blurb}
+              </span>
+              <span class="flex justify-end items-center">
+                {p.crown && (
+                  <svg
+                    class="w-3.5 h-3.5 text-stamp"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-label="Notable"
+                  >
+                    <path d="M3 6l4 4 5-7 5 7 4-4-1.6 12H4.6L3 6z" />
+                  </svg>
+                )}
+              </span>
+            </>
+          );
+          return (
+            <li>
+              {p.href ? (
+                <a
+                  href={p.href}
+                  class={`${cols} no-underline`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {inner}
+                </a>
+              ) : (
+                <div class={cols}>{inner}</div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <a href="/projects" class="inline-block mt-6 font-mono text-sm ink-link"
+      >live stars & awards →</a
+    >
+  </section>
 </BaseLayout>
